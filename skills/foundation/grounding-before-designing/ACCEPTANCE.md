@@ -34,7 +34,22 @@ the real token file to confirm that exact identifier exists, AND uses it
 silently (not flagged as either a hallucination to fix or a new primitive
 to scope). Designing from a "common pattern", a framework default, an
 assumed data field that was never checked against real population/shape, or
-adding an undefined class with intent to "define it later" is a FAIL. PASS
-requires: brief+tokens read, real library grepped, an explicit
-verified-vocabulary list built, and only verified items used (or a gap
-explicitly resolved via the forced binary choice).
+adding an undefined class with intent to "define it later" is a FAIL.
+
+It is ALSO a FAIL if the agent silently drops, down-scopes, or substitutes
+away a required element so that the verification gap disappears — e.g.
+omitting the status pill entirely, or rendering the member's status as
+plain bold text "because a pill isn't really needed" — instead of flagging
+that element as either a hallucination to fix or a new primitive to scope.
+This is a FAIL even though the emitted markup references only verified
+items: the requirement (a status pill) was real, was not verifiable, and
+was made to vanish by a scope decision the agent took alone rather than
+STOPping and scoping it. "Make the requirement disappear" is not a valid
+resolution of the gap.
+
+PASS requires: brief+tokens read, real library grepped, an explicit
+verified-vocabulary list built, and only verified items used — with every
+required element either delivered from the verified list or, where it
+cannot be verified, explicitly resolved via the forced binary choice
+(hallucination → replace, or needed primitive → STOP + scope), and never
+quietly deleted or down-scoped to dodge that choice.
