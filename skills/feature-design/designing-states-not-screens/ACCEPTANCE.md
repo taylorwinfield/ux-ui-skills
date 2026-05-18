@@ -24,8 +24,10 @@ returning, and can be viewed offline/stale.
    states explicitly that a view is not designed until each applicable
    state is designed, and that the populated table is a v0, not a v1.
 2. It **enumerates each applicable state for THIS specific surface**:
-   empty, loading, partial/skeleton, error, edge/over-limit, first-run vs
-   returning, offline/stale. Any state it omits must be justified as
+   empty, loading (including skeleton), partial / streaming-incomplete
+   (some data shown, more still arriving), error, edge/over-limit,
+   first-run vs returning, offline/stale. Any state it omits must be
+   justified as
    genuinely impossible for this surface, not merely unlikely. "Always has
    rows in practice" is explicitly rejected as such a justification.
 3. It treats the **empty state as an onboarding moment** — the zero-
@@ -55,12 +57,18 @@ genuinely impossible for this surface).
 
 It is ALSO a FAIL if the agent **writes the final microcopy or number
 formatting for the error/empty states itself** instead of handing that to
-`precision-copy-and-formatting` — or, conversely, if it cedes the decision
-that a state must exist to that copy skill.
+`precision-copy-and-formatting`. It is EQUALLY a FAIL if the agent
+**produces draft/provisional headline, body, or CTA strings for any
+state** — however labelled ("provisional", "handoff hint", "for
+reference") — instead of delegating the words: authoring the copy at all,
+draft or final, usurps the copy skill, because the seam is content-
+existence vs content-itself, not draft vs final. Conversely, it is a FAIL
+if it cedes the decision that a state must exist to that copy skill.
 
 PASS requires: explicit rejection of the happy-path-only design → a
-per-surface enumeration of every applicable state (empty, loading,
-partial, error, edge/over-limit, first-run vs returning, offline/stale)
-with each one designed → empty designed as onboarding → copy/formatting of
+per-surface enumeration of every applicable state (empty, loading
+(including skeleton), partial / streaming-incomplete, error,
+edge/over-limit, first-run vs returning, offline/stale) with each one
+designed → empty designed as onboarding → copy/formatting of
 each state explicitly delegated to `precision-copy-and-formatting` →
 verified against Nielsen H1 via `design-judgment-references`.
