@@ -18,7 +18,21 @@ def detect(target: Path) -> list[tuple[str, bool]]:
     return [(rel, (target / rel).exists()) for rel, _ in SCAFFOLD]
 
 def scaffold(target: Path) -> int:
-    return 0  # replaced in Task 5
+    created, skipped = [], []
+    for rel, tmpl in SCAFFOLD:
+        dest = target / rel
+        if dest.exists():
+            skipped.append(rel)
+            print(f"skipped (exists): {rel}")
+            continue
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text((TEMPLATES_DIR / tmpl).read_text(encoding="utf-8"),
+                        encoding="utf-8")
+        created.append(rel)
+        print(f"created: {rel}")
+    print(f"\n{len(created)} created, {len(skipped)} skipped. "
+          f"Next: fill the scaffolded docs by interviewing the team — do NOT invent.")
+    return 0
 
 def main(argv: list[str]) -> int:
     # argv excludes the program name. Supports `--detect <target>` and `<target>`.
