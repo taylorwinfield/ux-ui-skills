@@ -1,7 +1,14 @@
+import importlib.util
 import subprocess, sys
 from pathlib import Path
 
 BOOT = Path(__file__).parent.parent / "bin" / "bootstrap.py"
+
+
+def _load_bootstrap():
+    spec = importlib.util.spec_from_file_location("bootstrap", BOOT)
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
 
 def _run(*args):
     return subprocess.run([sys.executable, str(BOOT), *map(str, args)],
@@ -41,3 +48,11 @@ def test_scaffold_is_idempotent(tmp_path):
     r2 = _run(tmp_path)
     assert r2.returncode == 0
     assert "created:" not in r2.stdout
+    assert "skipped (exists):" in r2.stdout
+
+
+def test_scaffold_errors_on_missing_template(tmp_path, monkeypatch):
+    m = _load_bootstrap()
+    monkeypatch.setattr(m, "TEMPLATES_DIR", tmp_path / "no_templates")
+    rc = m.scaffold(tmp_path / "target")
+    assert rc == 1
