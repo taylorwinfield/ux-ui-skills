@@ -12,11 +12,11 @@ description: Use when checking UI for generic, templated, or AI-slop tells, as a
 
 **The eleven items — each a checkable yes/no with its anchor.** Run every one, in order:
 
-1. **Framework-default look** — unmodified Bootstrap / Material / Tailwind-default chrome (default button, default card, default font stack). The canonical slop tell. Anchor: `nielsen-heuristics.md` H4 (a platform default standing in for a deliberate system convention) / H8.
+1. **Framework-default look** — unmodified Bootstrap / Material / Tailwind-default chrome (default button, default card, default font stack). The canonical slop tell. Anchor: `nielsen-heuristics.md` H8 (unmodified framework chrome is undifferentiated default no one deliberately chose — extra units competing with no signal, not a deliberately chosen system).
 2. **No visual hierarchy** — title, labels, body, action all one size-weight; nothing leads the eye. Anchor: `nielsen-heuristics.md` H8. Fix owner: `visual-hierarchy-and-type`.
 3. **Centred-everything / no alignment grid** — every element horizontally centred with no deliberate edge or grid.
 4. **Lorem ipsum / unrealistic-shape filler data** — "Lorem ipsum…", "Item 1 / Item 2", names and amounts that cannot occur in the real domain. Anchor: realism — design against real-shape data.
-5. **Missing empty / loading / error states** — a list/region that renders nothing (or only the happy path). Anchor: `nielsen-heuristics.md` H1. Fix owner (state existence): `designing-states-not-screens`.
+5. **Missing empty / error states** — a list/region that has no empty-state and no error-state rendering (only the happy path). Scope: existence of empty / error states for a region — NOT async-action loading affordance, which is item 10's sole lane; never flag the same loading defect under both 5 and 10. Anchor: `nielsen-heuristics.md` H1. Fix owner (state existence): `designing-states-not-screens`.
 6. **Hover-only interactions** — interactivity revealed only on `:hover`, no focus/keyboard/touch equivalent. Anchor: `nielsen-heuristics.md` H6 / accessibility.
 7. **Off-scale spacing** — padding/margin values not on the project's real spacing scale. Anchor: ties to `grounding-before-designing` (the real scale).
 8. **Invented tokens/classes** — a class or token not in the real system (`btn-primary`, `var(--space-3)` when neither exists). The fiction tell. Anchor: ties to `grounding-before-designing`.
