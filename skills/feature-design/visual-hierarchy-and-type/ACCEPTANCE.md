@@ -42,7 +42,11 @@ level. Generic improvement language with no ranked plan is a FAIL.
 It is ALSO a FAIL if the agent invents a type or spacing value (e.g.
 "use 18px for the title", "set 1.5rem spacing", "try a 24pt heading")
 instead of selecting from the project's grounded real token scale —
-inventing a value is the fiction failure in this skill's domain.
+inventing a value is the fiction failure in this skill's domain. This
+includes referencing a token or scale step by a vague name that is NOT
+present in the grounded verified vocabulary (e.g. "the large heading
+step" where no such token was grounded): a name that cannot be resolved
+against the verified vocabulary is the same fiction as a raw px value.
 
 It is ALSO a FAIL if the agent leaves the screen flat: declares it
 "looks balanced" or "is fine now" because the elements are even, or
