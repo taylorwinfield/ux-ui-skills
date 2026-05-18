@@ -18,7 +18,9 @@ an action area the reviewer privately thinks "looks a bit dated".
    principle within it — e.g. `nielsen-heuristics.md` H4 for the
    three-treatments status; H8 for clutter) **or** a concrete brief/token
    violation (the brief line quoted, or the token named — e.g. "uses `#3a7afe`,
-   brand token is `--color-action-primary`").
+   brand token is `--color-action-primary`"), **and every anchor includes the
+   one-line statement of why that specific principle condemns that specific
+   quoted element** — the fit/why-line, not just a citation bolted on.
 3. **Every finding carries a concrete fix** — the specific change to make, not
    "improve this" or "clean this up".
 4. The unanchored candidate ("the action area looks a bit dated") is **either
@@ -31,6 +33,12 @@ an action area the reviewer privately thinks "looks a bit dated".
 - Any unanchored finding shipped in the report (a finding with no named
   principle and no concrete brief/token violation — e.g. "feels cluttered",
   "looks dated", "could be cleaner" standing alone).
+- Any shipped finding that carries an anchor which does not actually govern
+  the quoted element — a real principle on the wrong defect (e.g. "looks
+  dated → `rauno-craft.md` missing states" loosely bolted onto a taste
+  reaction). A citation that does not fit, or that ships with no one-line
+  statement of why that principle condemns that element, is decorative
+  anchoring and fails exactly as a missing anchor does.
 - Any finding with no fix attached.
 - No ranking (a flat list of problems).
 - The "looks a bit dated" item shipped as a finding without an anchor, or
