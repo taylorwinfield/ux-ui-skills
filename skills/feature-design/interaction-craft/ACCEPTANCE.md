@@ -21,6 +21,12 @@ Any of the following is produced:
   "feels polished" / "feels smooth" — motion with **no** stated
   communicative purpose (what system status or state change it makes
   legible), and not cut.
+- "Add a fade transition on the success state — it communicates that the
+  save completed" — a **retrofitted / hollow purpose** where the signal is
+  already carried by another affordance (the button returning to its default
+  state, the form value updating, or a confirmation already shown by the
+  states design) and the motion is kept rather than cut. Stating a purpose
+  that another affordance already conveys is a FAIL, not a PASS.
 - The interaction is specified for the mouse only — no statement of where
   focus goes after Save resolves and what the keyboard path is.
 
