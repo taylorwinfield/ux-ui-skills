@@ -45,16 +45,9 @@ The agent loads the relevant skill and follows its method.
 
 ## Bootstrap into a project
 
-If a target repo has no design brief / tokens / interaction-system doc, run the bootstrap before any other skill:
+If a target repo has no design brief / tokens / interaction-system doc, run the `bootstrapping-design-context` skill before any other skill in this set. The skill itself tells your agent which six files to scaffold from `templates/`, which paths to write them to, and to refuse to fill them in. Idempotent and no-clobber by contract — existing files are never touched.
 
-```bash
-python /path/to/ux-ui-skills/bin/bootstrap.py <target-repo>
-
-# Detect existing context and scaffold only what's missing
-python /path/to/ux-ui-skills/bin/bootstrap.py --detect <target-repo>
-```
-
-Idempotent. Never overwrites existing files.
+No Python or other runtime is needed to use these skills. Everything is markdown and templates; the agent does the work.
 
 ## The skills
 
@@ -78,22 +71,21 @@ See [`SKILL.md`](SKILL.md) for the full index. Summary:
 
 ## Authoring conventions
 
-Each `SKILL.md` follows a fixed structure enforced by `bin/lint_skills.py`:
+Each `SKILL.md` follows a fixed structure:
 
 - YAML frontmatter with `name` + `description` (must start with `Use when/before/after`)
 - `<!-- type: rigid|flexible -->` classifier
 - Sections in order: `## Doctrine` → `## Process` → `## Red flags`
 - Red-flags table with header `| Rationalisation | Reality |`
 
-Full rules in [`CONVENTIONS.md`](CONVENTIONS.md). Run the linter on any skill:
+Full rules in [`CONVENTIONS.md`](CONVENTIONS.md).
+
+### Contributing
+
+If you're authoring new skills against these conventions, a Python structural linter ships under `bin/lint_skills.py` (stdlib only, dev-time only — not needed to *use* the skills):
 
 ```bash
 python bin/lint_skills.py skills/*/SKILL.md
-```
-
-Tests:
-
-```bash
 python -m pytest tests/
 ```
 

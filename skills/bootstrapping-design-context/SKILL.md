@@ -12,17 +12,28 @@ description: Use before any other UX/UI skill in a repo that has no design-conte
 
 **The single largest failure mode is auto-filling the brief or tokens from training data or another project. This is forbidden.** This entire repository exists to kill two diseases in AI-built UI: *slop* (generic framework-default screens) and *fiction* (UI grounded in invented tokens, hallucinated components, a product the agent imagined). A hallucinated design brief is the most toxic possible artifact here, because it is upstream of everything: a fictitious brand adjective becomes a fictitious type scale becomes a fictitious component becomes a shipped screen that serves a product nobody is building. A README hint ("it's a coffee-trading platform"), domain familiarity, or a similar past client are not evidence — they are exactly the ungrounded sources this repo was built to refuse. A blank prompt that forces a human answer is strictly safer than a confident wrong one, because the blank prompt fails loudly and the wrong answer fails silently three skills downstream.
 
-**The scaffolder is idempotent and no-clobber.** It is always safe to re-run. It writes only files that are missing and prints `skipped (exists)` for every file already present, so it can never overwrite a human-filled doc. Re-running after a partial fill is the normal, expected path — not a risk.
+**This skill is idempotent and no-clobber.** It is always safe to re-run. The agent writes only files that are missing and reports `skipped (exists)` for every file already present, so it can never overwrite a human-filled doc. Re-running after a partial fill is the normal, expected path — not a risk.
 
 **Hand-off is explicit.** After scaffolding and halting, the named next skill is `grounding-before-designing`. This skill does not itself ground, design, or audit; it only creates the slots those skills require and then stops.
 
 ## Process
 
-1. **Detect.** Run `python <skills-repo>/bin/bootstrap.py --detect <target-repo>`. Read the `PRESENT`/`MISSING` lines. Do not infer presence from a README, a `theme.ts`, or memory — only the detector's output counts.
+The skill operates on six target-repo paths, each mapped to a template file in this skills repo:
+
+| Target path (in consuming repo) | Source template (in this skills repo) |
+|---|---|
+| `docs/design-brief.md` | `templates/design-brief.md.tmpl` |
+| `docs/design-tokens.md` | `templates/design-tokens.md.tmpl` |
+| `docs/interaction-system.md` | `templates/interaction-system.md.tmpl` |
+| `docs/ux-vocabulary.md` | `templates/ux-vocabulary.md.tmpl` |
+| `docs/flow-doc-convention.md` | `templates/flow-doc-convention.md.tmpl` |
+| `.claude/agents/design-system-steward.md` | `templates/design-system-steward.agent.md.tmpl` |
+
+1. **Detect.** For each of the six target paths above, check existence in the consuming repo. Record each as `PRESENT` or `MISSING`. Do not infer presence from a README, a `theme.ts`, or memory — only the file-existence check counts.
 2. **Decide.** If every file is `PRESENT`, this skill is already satisfied: state that and hand off to `grounding-before-designing`. If any file is `MISSING`, continue.
-3. **Scaffold.** Run `python <skills-repo>/bin/bootstrap.py <target-repo>`. The scaffolder is no-clobber, so this is safe even when some docs already exist.
-4. **Report.** Relay verbatim which paths were `created` and which were `skipped (exists)`. Do not paraphrase the counts.
-5. **HALT and instruct the interview.** Stop here. State plainly that `docs/design-brief.md`, `docs/design-tokens.md`, `docs/interaction-system.md`, `docs/ux-vocabulary.md`, `docs/flow-doc-convention.md`, and `.claude/agents/design-system-steward.md` are now empty scaffolds that MUST be filled by interviewing the team and reading the real codebase. Explicitly refuse to author their content yourself. Do not begin the requested UI work.
+3. **Scaffold.** For each `MISSING` path: read the mapped template from this skills repo verbatim and write its full contents to the target path in the consuming repo, creating parent directories as needed. **No-clobber:** if a target file is `PRESENT`, do not touch it under any circumstance. Do not edit, "improve," or fill in template prompts while copying — copy bytes only.
+4. **Report.** Print one line per path of the form `created: <path>` or `skipped (exists): <path>`, followed by a `N created, M skipped` summary. Do not paraphrase the counts.
+5. **HALT and instruct the interview.** Stop here. State plainly that the six scaffolded files are now empty templates that MUST be filled by interviewing the team and reading the real codebase. Explicitly refuse to author their content yourself. Do not begin the requested UI work.
 6. **Name the next step.** Tell the operator the next skill is `grounding-before-designing`, to be run only after the scaffolds are filled by humans.
 
 ## Red flags
